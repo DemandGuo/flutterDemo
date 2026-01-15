@@ -14,12 +14,15 @@ import '../../features/app/presentation/generator_detail_page.dart';
 // Make sure HomePage is defined to accept Widget as child parameter
 
 final goRouterProvider = Provider<GoRouter>((ref) {
+  final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
   final authState = ref.watch(
     authProvider,
   ); // Placeholder for actual auth state
 
   return GoRouter(
     initialLocation: '/login',
+    navigatorKey: _rootNavigatorKey,
     redirect: (context, state) {
       // Here you can add logic to redirect based on authentication
       final loggedIn = authState.isLoggedIn; // Replace with actual auth check
@@ -91,12 +94,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/home/generator',
                 builder: (context, state) => const GeneratorPage(),
-                routes: [
-                  GoRoute(
-                    path: 'detail',
-                    builder: (_, _) => const GeneratorDetailPage(),
-                  ),
-                ],
+                // routes: [
+                //   GoRoute(
+                //     path: 'detail',
+                //     builder: (_, _) => const GeneratorDetailPage(),
+                //   ),
+                // ],
               ),
             ],
           ),
@@ -105,10 +108,15 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/home/favorites',
                 builder: (context, state) => const FavoritesPage(),
-              )
-            ]
-          )
+              ),
+            ],
+          ),
         ],
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/generator/detail',
+        builder: (context, state) => const GeneratorDetailPage(),
       ),
     ],
   );

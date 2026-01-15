@@ -2,6 +2,7 @@
 import 'package:english_words/english_words.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/di/app_state_providers.dart';
 
@@ -39,6 +40,10 @@ class GeneratorPage extends ConsumerWidget {
                 onPressed: notifier.getNext,
                 child: const Text('Next'),
               ),
+              const SizedBox(width: 10),
+              ElevatedButton(onPressed: (){
+                context.push('/generator/detail');
+              }, child: const Text('Detail')),
             ],
           ),
         ],
